@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CertVerify AI — Certificate Verification System</title>
+    <meta name="description" content="AI-powered university certificate verification system. Upload certificates to detect forgery, analyze authenticity, and get confidence scores.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <rect x="2" y="4" width="28" height="24" rx="3" stroke="url(#grad1)" stroke-width="2"/>
+                        <path d="M10 16L14 20L22 12" stroke="url(#grad1)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="16" cy="4" r="3" fill="url(#grad1)"/>
+                        <defs>
+                            <linearGradient id="grad1" x1="0" y1="0" x2="32" y2="32">
+                                <stop offset="0%" stop-color="#6366f1"/>
+                                <stop offset="100%" stop-color="#a855f7"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <span class="logo-text">CertVerify <span class="logo-ai">AI</span></span>
+            </div>
+            <nav class="nav">
+                <button class="nav-btn active" data-section="verify" id="nav-verify">Verify</button>
+                <button class="nav-btn" data-section="history" id="nav-history">History</button>
+                <button class="nav-btn" data-section="blockchain" id="nav-blockchain">Blockchain</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Verify Section -->
+        <section class="section active" id="section-verify">
+            <div class="hero">
+                <h1 class="hero-title">AI-Powered Certificate <span class="gradient-text">Verification</span></h1>
+                <p class="hero-subtitle">Upload a university certificate to analyze its authenticity using advanced AI, OCR, forensic analysis, and blockchain verification.</p>
+            </div>
+
+            <!-- Upload Zone -->
+            <div class="upload-container" id="upload-container">
+                <div class="upload-zone" id="upload-zone">
+                    <div class="upload-icon">
+                        <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+                            <rect x="8" y="16" width="48" height="36" rx="4" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4"/>
+                            <path d="M32 36V24M32 24L26 30M32 24L38 30" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="upload-title">Drop your certificate here</h3>
+                    <p class="upload-subtitle">or click to browse files</p>
+                    <p class="upload-formats">Supports: JPG, PNG, BMP, TIFF, PDF — Max 20MB</p>
+                    <input type="file" id="file-input" accept=".jpg,.jpeg,.png,.bmp,.tiff,.tif,.pdf" hidden>
+                </div>
+
+                <!-- File Preview -->
+                <div class="file-preview hidden" id="file-preview">
+                    <div class="file-info">
+                        <div class="file-icon">📄</div>
+                        <div class="file-details">
+                            <p class="file-name" id="file-name"></p>
+                            <p class="file-size" id="file-size"></p>
+                        </div>
+                        <button class="file-remove" id="file-remove" title="Remove file">✕</button>
+                    </div>
+                    <button class="btn-verify" id="btn-verify">
+                        <span class="btn-icon">🔍</span>
+                        Analyze Certificate
+                    </button>
+                </div>
+            </div>
+
+            <!-- Loading State -->
+            <div class="loading-container hidden" id="loading-container">
+                <div class="loading-card">
+                    <div class="loading-spinner"></div>
+                    <h3 class="loading-title">Analyzing Certificate...</h3>
+                    <div class="loading-steps" id="loading-steps">
+                        <div class="loading-step active" id="step-ocr">
+                            <span class="step-dot"></span>
+                            <span>Extracting text with OCR</span>
+                        </div>
+                        <div class="loading-step" id="step-logo">
+                            <span class="step-dot"></span>
+                            <span>Detecting & comparing logos</span>
+                        </div>
+                        <div class="loading-step" id="step-font">
+                            <span class="step-dot"></span>
+                            <span>Analyzing font consistency</span>
+                        </div>
+                        <div class="loading-step" id="step-tamper">
+                            <span class="step-dot"></span>
+                            <span>Detecting image tampering</span>
+                        </div>
+                        <div class="loading-step" id="step-layout">
+                            <span class="step-dot"></span>
+                            <span>Checking layout patterns</span>
+                        </div>
+                        <div class="loading-step" id="step-qr">
+                            <span class="step-dot"></span>
+                            <span>Scanning QR/Barcodes</span>
+                        </div>
+                        <div class="loading-step" id="step-meta">
+                            <span class="step-dot"></span>
+                            <span>Analyzing file metadata</span>
+                        </div>
+                        <div class="loading-step" id="step-blockchain">
+                            <span class="step-dot"></span>
+                            <span>Registering on blockchain</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-container hidden" id="results-container">
+                <!-- Verdict Card -->
+                <div class="verdict-card" id="verdict-card">
+                    <div class="verdict-gauge-container">
+                        <div class="gauge" id="gauge">
+                            <svg viewBox="0 0 200 200" class="gauge-svg">
+                                <circle cx="100" cy="100" r="85" class="gauge-bg"/>
+                                <circle cx="100" cy="100" r="85" class="gauge-fill" id="gauge-fill"/>
+                            </svg>
+                            <div class="gauge-center">
+                                <span class="gauge-score" id="gauge-score">0</span>
+                                <span class="gauge-percent">%</span>
+                            </div>
+                        </div>
+                        <div class="verdict-label" id="verdict-label">ANALYZING</div>
+                    </div>
+                    <div class="verdict-info">
+                        <h2 class="verdict-title" id="verdict-title">Certificate Analysis Complete</h2>
+                        <p class="verdict-explanation" id="verdict-explanation"></p>
+                        <div class="verdict-meta">
+                            <span class="meta-item" id="meta-filename">📄 <span></span></span>
+                            <span class="meta-item" id="meta-time">⏱ <span></span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Strengths & Weaknesses -->
+                <div class="sw-grid" id="sw-grid">
+                    <div class="sw-card sw-strengths" id="sw-strengths">
+                        <h3>✅ Strengths</h3>
+                        <ul id="strengths-list"></ul>
+                    </div>
+                    <div class="sw-card sw-weaknesses" id="sw-weaknesses">
+                        <h3>⚠️ Concerns</h3>
+                        <ul id="weaknesses-list"></ul>
+                    </div>
+                </div>
+
+                <!-- Score Breakdown -->
+                <div class="breakdown-section">
+                    <h2 class="section-title">📊 Detailed Score Breakdown</h2>
+                    <div class="breakdown-grid" id="breakdown-grid"></div>
+                </div>
+
+                <!-- Analysis Details -->
+                <div class="analysis-section">
+                    <h2 class="section-title">🔬 Analysis Details</h2>
+                    <div class="analysis-cards" id="analysis-cards"></div>
+                </div>
+
+                <!-- Heatmap -->
+                <div class="heatmap-section hidden" id="heatmap-section">
+                    <h2 class="section-title">🔥 Forgery Heatmap (Error Level Analysis)</h2>
+                    <div class="heatmap-card">
+                        <img id="heatmap-image" class="heatmap-image" alt="Forgery Heatmap"/>
+                        <p class="heatmap-legend">Blue/Green = Clean | Yellow = Mildly Suspicious | Red = Potentially Tampered</p>
+                    </div>
+                </div>
+
+                <!-- Blockchain Info -->
+                <div class="blockchain-section" id="blockchain-section">
+                    <h2 class="section-title">🔗 Blockchain Registration</h2>
+                    <div class="blockchain-card" id="blockchain-card"></div>
+                </div>
+
+                <!-- New Verification Button -->
+                <button class="btn-new-verify" id="btn-new-verify">
+                    <span>🔄</span> Verify Another Certificate
+                </button>
+            </div>
+        </section>
+
+        <!-- History Section -->
+        <section class="section" id="section-history">
+            <h2 class="section-title">📜 Verification History</h2>
+            <div class="history-table-container" id="history-table-container">
+                <p class="history-empty">No verifications yet. Upload a certificate to get started.</p>
+            </div>
+        </section>
+
+        <!-- Blockchain Section -->
+        <section class="section" id="section-blockchain">
+            <div class="hero">
+                <h2 class="hero-title">🔗 Blockchain <span class="gradient-text">Verification</span></h2>
+                <p class="hero-subtitle">Enter a certificate hash to check if it's registered in our blockchain ledger.</p>
+            </div>
+            <div class="blockchain-verify-form">
+                <input type="text" id="blockchain-hash-input" class="hash-input" placeholder="Enter certificate SHA-256 hash...">
+                <button class="btn-verify" id="btn-blockchain-verify">Verify Hash</button>
+            </div>
+            <div class="blockchain-verify-result hidden" id="blockchain-verify-result"></div>
+            <div class="blockchain-stats" id="blockchain-stats"></div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>CertVerify AI — Powered by EasyOCR, OpenCV, Error Level Analysis & Blockchain</p>
+    </footer>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

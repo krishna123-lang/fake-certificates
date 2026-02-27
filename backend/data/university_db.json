@@ -1,0 +1,204 @@
+{
+    "universities": [
+        {
+            "name": "Harvard University",
+            "aliases": [
+                "Harvard",
+                "Harvard Univ"
+            ],
+            "domain": "harvard.edu",
+            "qr_pattern": "https://verify.harvard.edu/cert/",
+            "country": "USA",
+            "degrees": [
+                "Bachelor of Arts",
+                "Bachelor of Science",
+                "Master of Arts",
+                "Master of Science",
+                "Doctor of Philosophy"
+            ]
+        },
+        {
+            "name": "Massachusetts Institute of Technology",
+            "aliases": [
+                "MIT",
+                "M.I.T."
+            ],
+            "domain": "mit.edu",
+            "qr_pattern": "https://verify.mit.edu/",
+            "country": "USA",
+            "degrees": [
+                "Bachelor of Science",
+                "Master of Science",
+                "Master of Engineering",
+                "Doctor of Philosophy"
+            ]
+        },
+        {
+            "name": "Stanford University",
+            "aliases": [
+                "Stanford",
+                "Stanford Univ"
+            ],
+            "domain": "stanford.edu",
+            "qr_pattern": "https://registrar.stanford.edu/verify/",
+            "country": "USA",
+            "degrees": [
+                "Bachelor of Arts",
+                "Bachelor of Science",
+                "Master of Arts",
+                "Master of Science",
+                "Doctor of Philosophy"
+            ]
+        },
+        {
+            "name": "University of Oxford",
+            "aliases": [
+                "Oxford",
+                "Oxford Univ",
+                "Univ of Oxford"
+            ],
+            "domain": "ox.ac.uk",
+            "qr_pattern": "https://verify.ox.ac.uk/",
+            "country": "UK",
+            "degrees": [
+                "Bachelor of Arts",
+                "Master of Arts",
+                "Master of Science",
+                "Doctor of Philosophy"
+            ]
+        },
+        {
+            "name": "University of Cambridge",
+            "aliases": [
+                "Cambridge",
+                "Cambridge Univ"
+            ],
+            "domain": "cam.ac.uk",
+            "qr_pattern": "https://verify.cam.ac.uk/",
+            "country": "UK",
+            "degrees": [
+                "Bachelor of Arts",
+                "Master of Arts",
+                "Master of Science",
+                "Doctor of Philosophy"
+            ]
+        },
+        {
+            "name": "Indian Institute of Technology Bombay",
+            "aliases": [
+                "IIT Bombay",
+                "IITB",
+                "IIT-B"
+            ],
+            "domain": "iitb.ac.in",
+            "qr_pattern": "https://verify.iitb.ac.in/certificate/",
+            "country": "India",
+            "degrees": [
+                "Bachelor of Technology",
+                "Master of Technology",
+                "Doctor of Philosophy"
+            ]
+        },
+        {
+            "name": "Indian Institute of Technology Delhi",
+            "aliases": [
+                "IIT Delhi",
+                "IITD",
+                "IIT-D"
+            ],
+            "domain": "iitd.ac.in",
+            "qr_pattern": "https://verify.iitd.ac.in/",
+            "country": "India",
+            "degrees": [
+                "Bachelor of Technology",
+                "Master of Technology",
+                "Doctor of Philosophy"
+            ]
+        },
+        {
+            "name": "University of Toronto",
+            "aliases": [
+                "Toronto",
+                "UofT",
+                "U of T"
+            ],
+            "domain": "utoronto.ca",
+            "qr_pattern": "https://verify.utoronto.ca/cert/",
+            "country": "Canada",
+            "degrees": [
+                "Bachelor of Arts",
+                "Bachelor of Science",
+                "Master of Arts",
+                "Master of Science",
+                "Doctor of Philosophy"
+            ]
+        },
+        {
+            "name": "National University of Singapore",
+            "aliases": [
+                "NUS"
+            ],
+            "domain": "nus.edu.sg",
+            "qr_pattern": "https://myportal.nus.edu.sg/verify/",
+            "country": "Singapore",
+            "degrees": [
+                "Bachelor of Arts",
+                "Bachelor of Science",
+                "Bachelor of Engineering",
+                "Master of Science",
+                "Doctor of Philosophy"
+            ]
+        },
+        {
+            "name": "University of Melbourne",
+            "aliases": [
+                "Melbourne Uni",
+                "UniMelb"
+            ],
+            "domain": "unimelb.edu.au",
+            "qr_pattern": "https://verify.unimelb.edu.au/",
+            "country": "Australia",
+            "degrees": [
+                "Bachelor of Arts",
+                "Bachelor of Science",
+                "Master of Arts",
+                "Master of Science",
+                "Doctor of Philosophy"
+            ]
+        },
+        {
+            "name": "Anna University",
+            "aliases": [
+                "Anna Univ",
+                "AU Chennai"
+            ],
+            "domain": "annauniv.edu",
+            "qr_pattern": "https://verify.annauniv.edu/",
+            "country": "India",
+            "degrees": [
+                "Bachelor of Engineering",
+                "Bachelor of Technology",
+                "Master of Engineering",
+                "Master of Technology",
+                "Doctor of Philosophy"
+            ]
+        },
+        {
+            "name": "University of Delhi",
+            "aliases": [
+                "Delhi University",
+                "DU"
+            ],
+            "domain": "du.ac.in",
+            "qr_pattern": "https://verify.du.ac.in/",
+            "country": "India",
+            "degrees": [
+                "Bachelor of Arts",
+                "Bachelor of Science",
+                "Bachelor of Commerce",
+                "Master of Arts",
+                "Master of Science"
+            ]
+        }
+    ]
+}
